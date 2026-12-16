@@ -85,6 +85,16 @@ class FieldsSchemaListing(SchemaListing):
             or super().default_fieldset_label
         )
 
+    def updateWidgets(self, prefix=None):
+        super().updateWidgets(prefix)
+        # The widgets are used to edit default values, not to submit the
+        # form. Keep the CSS class added during widget update so users can
+        # still see which fields are required, but avoid the HTML5 required
+        # attribute which would make the browser block saving partial
+        # defaults.
+        for widget in self._iterateOverWidgets():
+            widget.required = False
+
     def handleModelEdit(self, action):
         self.request.response.redirect("@@modeleditor")
 
